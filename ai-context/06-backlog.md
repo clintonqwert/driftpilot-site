@@ -39,3 +39,5 @@ After 1–3, the logic worth pinning exists: Zod validation, the honeypot and `M
 - Enforce or generate the mirrored design tokens.
 - Add a scoped Content-Security-Policy.
 - Review duplicated UI patterns before adding further variants.
+- Test both lead forms in a browser in CI, on Node 22 with fake webhooks: accepted, rejected, resent, invalid and honeypot, with and without JavaScript. Unit tests don't cover a framework upgrade breaking the forms. About 1–2 h. (Deferred 2026-12-13, from #71.)
+- Run `npm audit --omit=dev --audit-level=high` weekly in CI, so a new production advisory is flagged without anyone looking. About 15 min. (Deferred 2026-12-13, from #71.)

@@ -41,3 +41,4 @@ After 1–3, the logic worth pinning exists: Zod validation, the honeypot and `M
 - Review duplicated UI patterns before adding further variants.
 - Test both lead forms in a browser in CI, on Node 22 with fake webhooks: accepted, rejected, resent, invalid and honeypot, with and without JavaScript. Unit tests don't cover a framework upgrade breaking the forms. About 1–2 h. (Deferred 2026-12-13, from #71.)
 - Run `npm audit --omit=dev --audit-level=high` weekly in CI, so a new production advisory is flagged without anyone looking. About 15 min. (Deferred 2026-12-13, from #71.)
+- Fix the 10px sideways scroll on `/pricing` at 768px: the label at `src/app/pricing/page.tsx:77` runs past the edge. It is live, and was not seen at 760, 800, 900 or 1023px. (Found 2026-12-13, QA of #71.)

@@ -2,6 +2,23 @@
 
 Each release is tagged `vX.Y.Z` on `main` and published as a GitHub release. Milestones are listed under the release that shipped them, newest first.
 
+## v1.1.2 — 2026-12-13
+
+A security patch: Next.js 16.5.1 and zod 4.6.7 clear every production finding in `npm audit`, including a denial of service through the Server Actions behind both lead forms.
+
+### 2026-12-13 — Next.js and zod security patch (#71)
+
+- Next.js 16.3.8 → 16.5.1, with `eslint-config-next` to match, fixes 9 advisories. zod 4.4.3 → 4.6.7 fixes 1. See `08-decisions.md` for which of them reach this site.
+- `npm audit --omit=dev`, before and after:
+
+  | Package | Before | After |
+  | --- | --- | --- |
+  | `next` | 1 critical (9 advisories) | 0 |
+  | `zod` | 1 high (1 advisory) | 0 |
+
+- Findings in development tools remain. They don't ship to the site and are handled separately.
+- No change to content, routes, CTAs, headers or lead delivery.
+
 ## v1.1.1 — 2026-10-06
 
 A security patch: Next.js 16.3.8 fixes 12 advisories, including a denial of service through the Server Actions behind both lead forms. This release also carries the DP logo and favicon set, and a privacy policy that says where a failed lead goes.

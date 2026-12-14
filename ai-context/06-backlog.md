@@ -39,3 +39,8 @@ After 1–3, the logic worth pinning exists: Zod validation, the honeypot and `M
 - Enforce or generate the mirrored design tokens.
 - Add a scoped Content-Security-Policy.
 - Review duplicated UI patterns before adding further variants.
+- Test both lead forms in a browser in CI, on Node 22 with fake webhooks: accepted, rejected, resent, invalid and honeypot, with and without JavaScript. Unit tests don't cover a framework upgrade breaking the forms. About 1–2 h. (Deferred 2026-12-13, from #71.)
+- Run `npm audit --omit=dev --audit-level=high` weekly in CI, so a new production advisory is flagged without anyone looking. About 15 min. (Deferred 2026-12-13, from #71.)
+- Fix the 10px sideways scroll on `/pricing` at 768px: the label at `src/app/pricing/page.tsx:77` runs past the edge. It is live, and was not seen at 760, 800, 900 or 1023px. (Found 2026-12-13, QA of #71.)
+- Raise the contrast of the large step numbers on the home page (`src/components/home/WhySection.tsx:47`). `text-line-strong` gives about 1.5:1, and large text needs 3:1. If they are only decoration, record that and hide them from screen readers instead. (Found 2026-12-13, audit of #71; already live.)
+- Underline the links inside paragraphs. Until hover, only colour marks them, at 2.6:1 against the text around them, and 3:1 is the minimum. On `/about` (lines 151, 155, 204, 211), `/process` (133), `/privacy` (48, 69, 78, 93), `/terms` (85) and `/automotive/early-access` (72), each in its `page.tsx`. (Found 2026-12-13, audit of #71; already live.)

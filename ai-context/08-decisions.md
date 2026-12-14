@@ -63,3 +63,18 @@
 - `npm audit --omit=dev` reports 0 vulnerabilities. Two packages inside Next's tree, `source-map-js` and `baseline-browser-mapping`, were moved up within their existing ranges to get there.
 - The remaining audit findings are dev-only (`@lhci/cli` and the glob packages under `eslint-config-next`) and never reach the deployed site. They need their own PR because the fixes are major-version changes.
 - `eslint-config-next` stays pinned to the exact `next` version.
+
+## 2026-12-13 — Next.js 16.5.1 and zod 4.6.7 for the December advisories
+
+**Decision:** Move `next` and `eslint-config-next` from 16.3.8 to 16.5.1, and `zod` from 4.4.3 to 4.6.7. React stays at 19.2.4.
+
+**Reason:** `npm audit --omit=dev` flagged `next` as critical, with 9 advisories, and `zod` as high.
+- The one that reaches this site is a denial of service through Server Actions (GHSA-p3m5-59mp-jv5r, high), which carry both lead forms. Upgrading is the only fix.
+- The two critical ones are remote code execution in the Image Optimization API (GHSA-2464-fhr4-w9xw) and in `use cache` functions (GHSA-673q-mjm6-r5xr). The source uses neither `next/image` nor `use cache`, and the lockfile already had `sharp` 0.35.5, the first advisory's workaround.
+- The `zod` one (GHSA-mrhx-c7xc-m3w5) needs an array schema. Both forms validate plain fields, so it was not reachable; the upgrade clears the audit.
+- 16.5.1 is npm's latest release and its suggested fix, and Riflessi and the portfolio already run it. The upgrade guide shipped with it lists no 16.4 or 16.5 change that affects this site.
+
+**Consequence:**
+- `npm audit --omit=dev` reports 0 vulnerabilities.
+- `zod` moved without `@lhci/cli`, which Dependabot had grouped with it. The remaining findings are in development tools, including criticals in `cross-spawn` and `proxy-addr`, and are handled in their own PRs.
+- From 16.5, `next dev` rewrites the managed Next.js block in `AGENTS.md` on every start. Expect that diff after the first `npm run dev`; text outside the block is kept.
